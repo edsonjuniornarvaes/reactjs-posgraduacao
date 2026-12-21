@@ -11,7 +11,8 @@ import {
 
 } from 'reactstrap';
 
-import {Link, BrowserRouter, Route, Switch} from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import withRouter from '../helpers/withRouter';
 
 import Login from '../pages/Login';
 import Home from '../pages/Home';
@@ -30,15 +31,17 @@ class MainLayout extends Component {
       <div>
         <BrowserRouter>
         <Container>
-          <Switch>
-            <Route path="/" exact component={Login} />
-            <PrivateRoute path="/api/cadastrarUsuarios" component={CadastrarUsuario} />
-            <PrivateRoute path="/api/usuarios" component={ListarUsuario} />
-            <PrivateRoute path="/api/cadastrarTarefas" component={CadastrarTarefas} />
-            <PrivateRoute path="/api/tarefas" component={ListarTarefas} />
-            <PrivateRoute path="/api/home" component={Home} />
-            <Route component={NotFound} />
-          </Switch>
+          <Routes>
+            <Route path="/" element={React.createElement(withRouter(Login))} />
+            <Route path="/api/cadastrarUsuarios" element={<PrivateRoute>{React.createElement(withRouter(CadastrarUsuario))}</PrivateRoute>} />
+            <Route path="/api/usuarios" element={<PrivateRoute><ListarUsuario /></PrivateRoute>} />
+            <Route path="/api/usuarios/:userId" element={<PrivateRoute>{React.createElement(withRouter(ListarUsuario))}</PrivateRoute>} />
+            <Route path="/api/cadastrarTarefas" element={<PrivateRoute>{React.createElement(withRouter(CadastrarTarefas))}</PrivateRoute>} />
+            <Route path="/api/tarefas" element={<PrivateRoute><ListarTarefas /></PrivateRoute>} />
+            <Route path="/api/tarefas/:taskId" element={<PrivateRoute>{React.createElement(withRouter(ListarTarefas))}</PrivateRoute>} />
+            <Route path="/api/home" element={<PrivateRoute>{React.createElement(withRouter(Home))}</PrivateRoute>} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </Container>
         </BrowserRouter>
       </div>

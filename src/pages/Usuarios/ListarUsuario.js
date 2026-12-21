@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 
-import { Link, Route } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Table } from 'reactstrap';
 import axios from 'axios';
 import {
@@ -31,7 +31,7 @@ class ListarUsuario extends Component {
     const { user } = this.state;
     const userItems = user.map(user => {
       return (
-        <tr>
+        <tr key={user.id}>
           <td>{user.id}</td>
           <td>
             <Link to={'/api/usuarios/' + user.id}>
@@ -47,9 +47,9 @@ class ListarUsuario extends Component {
     return userItems;
   }
 
-  renderTaskDescription = (routeProps) => {
+  renderTaskDescription = () => {
     const { user } = this.state;
-    const userId = parseInt(routeProps.match.params.userId);
+    const userId = parseInt(this.props.match?.params?.userId);
     const usuario = user.find( ( usuario )  => {
       return usuario.id === userId;
     })
@@ -96,7 +96,7 @@ class ListarUsuario extends Component {
 
         <div>
           {/* passando uma função invés de um componente */}
-          <Route path="/usuarios/:taskId" render={this.renderUserDescription} />
+          {this.props.match?.params?.userId ? this.renderTaskDescription() : null}
         </div>
       </div>
     )
